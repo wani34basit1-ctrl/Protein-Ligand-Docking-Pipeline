@@ -1,0 +1,47 @@
+
+project:
+  name: "Protein-Ligand Docking Analysis Pipeline"
+  version: "1.0.0"
+
+structure:
+  pdb_id: "1M17"
+  source_url: "https://files.rcsb.org/download/1M17.pdb"
+  raw_file: "data/raw/1M17.pdb"
+
+ligand:
+  name: "AQ4"
+  chain: "A"
+  smiles: "COCCOc1cc2ncnc(Nc3cccc(c3)C#C)c2cc1OCCOC"
+  reference_sdf: "data/processed/erlotinib_reference.sdf"
+  hydrogenated_sdf: "data/processed/erlotinib_with_H.sdf"
+  pdbqt: "data/processed/erlotinib.pdbqt"
+
+receptor:
+  chain: "A"
+  pdb: "data/processed/egfr_receptor.pdb"
+  pdbqt: "data/processed/egfr_receptor.pdbqt"
+  json: "data/processed/egfr_receptor.json"
+  box_file: "data/processed/egfr_receptor.box.txt"
+  box_padding: 5.0
+  alternate_location: "A"
+  box_reference: "data/processed/erlotinib_reference.pdb"
+
+docking:
+  exhaustiveness: 16
+  num_modes: 9
+  energy_range: 3
+  scoring_function: "vina"
+  seed: 20261222
+
+outputs:
+  docking_pdbqt: "results/docking/erlotinib_docked.pdbqt"
+  docking_sdf: "results/docking/erlotinib_docked.sdf"
+  docking_log: "logs/vina_docking.log"
+  analysis_csv: "results/analysis/docking_pose_analysis.csv"
+  affinity_plot: "results/figures/affinity_vs_rmsd.png"
+  report: "results/analysis/docking_report.md"
+
+pipeline:
+  stop_on_error: true
+  regenerate_outputs: true
+
