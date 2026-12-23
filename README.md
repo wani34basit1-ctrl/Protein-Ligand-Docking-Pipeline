@@ -52,7 +52,7 @@ The complete workflow is orchestrated through `pipeline.py`.
 - Conda or Miniforge
 - AutoDock Vina 1.2.7
 
-### 1. Clone the repository
+### Clone the repository
 
 ```bash
 git clone <YOUR_GITHUB_REPOSITORY_URL>
